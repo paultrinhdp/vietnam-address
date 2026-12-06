@@ -15,7 +15,8 @@
     "dist",
     "LICENSE",
     "LICENSE-DATA.md",
-    "data-src/LICENSE-vietnam-address-kit"
+    "data-src/LICENSE-vietnam-address-kit",
+    "CONTRIBUTING.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/src/cli.js",
