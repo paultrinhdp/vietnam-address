@@ -1,7 +1,7 @@
 {
-  "name": "diachi-moi",
-  "version": "0.1.2",
-  "description": "Convert Vietnamese addresses to the 2025 two-level format, using street names to resolve wards that were split.",
+  "name": "vietnam-address-2025",
+  "version": "0.2.0",
+  "description": "Convert pre-2025 Vietnamese addresses to the 2025 two-level format, using street names to resolve wards that were split.",
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -13,10 +13,11 @@
   },
   "files": [
     "dist",
+    "docs",
     "LICENSE",
     "LICENSE-DATA.md",
-    "data-src/LICENSE-vietnam-address-kit",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "data-src/LICENSE-vietnam-address-kit"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/src/cli.js",
@@ -28,24 +29,26 @@
   },
   "keywords": [
     "vietnam",
+    "vietnamese",
     "address",
-    "dia chi",
-    "sap nhap",
-    "2025",
+    "address-parser",
+    "address-converter",
     "administrative-units",
+    "2025-reform",
     "ward",
-    "phuong",
-    "xa",
-    "converter"
+    "commune",
+    "province",
+    "geocoding",
+    "openstreetmap"
   ],
   "license": "MIT",
   "author": "Phuong Trinh Dinh (https://github.com/paultrinhdp)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/paultrinhdp/diachi-moi.git"
+    "url": "git+https://github.com/paultrinhdp/vietnam-address-2025.git"
   },
-  "bugs": "https://github.com/paultrinhdp/diachi-moi/issues",
-  "homepage": "https://github.com/paultrinhdp/diachi-moi#readme",
+  "bugs": "https://github.com/paultrinhdp/vietnam-address-2025/issues",
+  "homepage": "https://github.com/paultrinhdp/vietnam-address-2025#readme",
   "engines": {
     "node": ">=20.10"
   },
@@ -57,6 +60,6 @@
     "vitest": "^5.1.2"
   },
   "bin": {
-    "diachi-moi": "dist/src/cli.js"
+    "vietnam-address-2025": "dist/src/cli.js"
   }
 }

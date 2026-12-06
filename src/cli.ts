@@ -2,17 +2,22 @@
 import { createInterface } from "node:readline";
 import { convertAddress, type ConvertResult } from "./index.js";
 
-const HELP = `diachi-moi — đổi địa chỉ cũ (63 tỉnh, 3 cấp) sang địa chỉ mới (34 tỉnh, 2 cấp)
+const HELP = `vietnam-address-2025 — convert pre-2025 Vietnamese addresses (63 provinces, 3 levels)
+to the current format (34 provinces, 2 levels)
 
-Cách dùng:
-  diachi-moi "117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội"
-  cat danh-sach.txt | diachi-moi            # mỗi dòng một địa chỉ, in ra TSV
-  diachi-moi --json "..."                   # in kết quả đầy đủ dạng JSON
+Usage:
+  vietnam-address-2025 "117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội"
+  cat addresses.txt | vietnam-address-2025          # one address per line, TSV output
+  vietnam-address-2025 --json "..."                 # full result as JSON (one object per line)
+
+Options:
+  --json      print the full result as JSON
+  -h, --help  show this help
 `;
 
 const args = process.argv.slice(2);
 const json = args.includes("--json");
-const rest = args.filter((a) => !a.startsWith("--"));
+const rest = args.filter((a) => !a.startsWith("-"));
 
 if (args.includes("--help") || args.includes("-h")) {
   process.stdout.write(HELP);
@@ -37,6 +42,6 @@ function print(r: ConvertResult, tsv = false) {
     process.stdout.write([r.input, r.status, r.address ?? "", cands].join("\t") + "\n");
   } else {
     process.stdout.write(`${r.status}: ${r.address ?? "-"}\n`);
-    if (r.status === "ambiguous" || r.status === "resolved_by_street") process.stdout.write(`  ứng viên: ${cands}\n`);
+    if (r.status === "ambiguous" || r.status === "resolved_by_street") process.stdout.write(`  candidates: ${cands}\n`);
   }
 }

@@ -1,6 +1,6 @@
 // Builds data/admin.json, the compact runtime dataset, from data-src/*.json.
 // data-src comes from zindont/vietnam-address-kit (MIT), which generates it from
-// the official conversion table under Quyết định 19/2025/QĐ-TTg. See NOTICE.md.
+// the official conversion table under Decision 19/2025/QĐ-TTg. See LICENSE-DATA.md.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";

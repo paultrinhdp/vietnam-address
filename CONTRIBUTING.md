@@ -1,39 +1,42 @@
-# Đóng góp / Contributing
+# Contributing
 
-## Báo địa chỉ đổi sai
+## Reporting a wrong conversion
 
-Mở [issue](https://github.com/paultrinhdp/diachi-moi/issues) và ghi:
+Open an [issue](https://github.com/paultrinhdp/vietnam-address-2025/issues) with:
 
-- địa chỉ cũ bạn nhập,
-- kết quả `diachi-moi` trả về (`npx diachi-moi --json "..."`),
-- phường/xã mới đúng và nguồn bạn biết (giấy tờ, thông báo của phường, ...).
+- the old address you entered,
+- what the library returned (`npx vietnam-address-2025 --json "..."`),
+- the correct new ward and how you know it (updated documents, a ward office notice, ...).
 
-Nếu nguyên nhân là tên phố hoặc ranh giới còn thiếu trên OpenStreetMap, sửa trên [openstreetmap.org](https://www.openstreetmap.org) là cách tốt nhất: lần dựng dữ liệu sau sẽ tự cập nhật.
+If the cause is a street name or boundary missing from OpenStreetMap, fixing it on
+[openstreetmap.org](https://www.openstreetmap.org) is the best fix: the next data build picks it up.
 
-## Phát triển
+## Development
 
 ```bash
 npm install
-npm test          # unit test + kiểm tra độ chính xác trên test/fixtures/osm-eval.json
-npm run bench     # so sánh với vietnam-address-kit
+npm test          # unit tests + accuracy guard on test/fixtures/osm-eval.json
+npm run bench     # compare with vietnam-address-kit
 ```
 
-Dựng lại dữ liệu:
+Rebuilding the data:
 
 ```bash
-npm run build:admin                          # data/admin.json từ data-src/
+npm run build:admin                          # data/admin.json from data-src/
 pip install osmium shapely
 python scripts/build_streets.py vietnam-250101.osm.pbf vietnam-latest.osm.pbf
 ```
 
-Hai file `.osm.pbf` tải từ <https://download.geofabrik.de/asia/>.
+Both `.osm.pbf` files come from <https://download.geofabrik.de/asia/> (about 300 MB each; the build
+takes about 5 minutes and 1.5 GB of RAM).
 
-## Phát hành (maintainer)
+## Releasing (maintainers)
 
 ```bash
 npm version patch && git push --follow-tags
 ```
 
-`npm version` tạo commit và tag `vX.Y.Z`; đẩy tag lên sẽ chạy `.github/workflows/release.yml`: kiểm tra tag khớp `package.json`,
-bỏ qua nếu phiên bản đã có trên npm, chạy typecheck + test + build rồi `npm publish` qua
-[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (không lưu token, có provenance).
+`npm version` creates a commit and a `vX.Y.Z` tag. Pushing the tag runs `.github/workflows/release.yml`,
+which checks that the tag matches `package.json`, skips versions already on npm, runs typecheck, tests
+and build, then publishes through [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers)
+(no stored token, with provenance).
