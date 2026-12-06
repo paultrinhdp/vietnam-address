@@ -18,7 +18,8 @@
     "data-src/LICENSE-vietnam-address-kit"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp -r data dist/data",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/src/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "build:admin": "node scripts/build-admin.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
