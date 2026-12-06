@@ -1,6 +1,6 @@
 {
   "name": "diachi-moi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Convert Vietnamese addresses to the 2025 two-level format, using street names to resolve wards that were split.",
   "type": "module",
   "main": "./dist/src/index.js",
