@@ -34,6 +34,16 @@ jobs:
           fi
       - if: steps.check.outputs.skip != 'true'
         run: npm ci
-      # prepublishOnly runs typecheck, tests and build
+      # prepublishOnly runs typecheck, tests and build.
+      # A version published by hand moments earlier may still be "staged" and invisible to
+      # `npm view`; npm then answers 403/409 "previously published/staged" — that is not a failure.
       - if: steps.check.outputs.skip != 'true'
-        run: npm publish --access public
+        run: |
+          set +e
+          npm publish --access public 2>&1 | tee publish.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ] && grep -qE "previously (published|staged) version" publish.log; then
+            echo "This version is already on npm; nothing to do."
+            exit 0
+          fi
+          exit "$status"
