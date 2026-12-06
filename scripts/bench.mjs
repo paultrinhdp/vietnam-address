@@ -1,4 +1,4 @@
-// Accuracy on split legacy wards: vietnam-address-2025 vs vietnam-address-kit.
+// Accuracy on split legacy wards: vietnam-address vs vietnam-address-kit.
 // Cases: held-out OSM address points (see scripts/build_streets.py), written as legacy addresses.
 import { readFileSync } from "node:fs";
 import { convertAddressText } from "vietnam-address-kit";
@@ -36,6 +36,6 @@ const pct = (n) => ((100 * n) / cases.length).toFixed(1).padStart(5) + "%";
 const row = (name, t) => `| ${name} | ${pct(t.right)} | ${pct(t.wrong)} | ${pct(t.undecided)} |`;
 console.log(`${cases.length} held-out OSM addresses in legacy wards that were split (${meta.extracts.join(" + ")})\n`);
 console.log("| | correct | wrong | no answer |\n|---|---:|---:|---:|");
-console.log(row("vietnam-address-2025", ours));
+console.log(row("vietnam-address", ours));
 console.log(row("vietnam-address-kit", kit));
 console.log(row("vietnam-address-kit, first candidate", kitFirst));

@@ -2,13 +2,13 @@
 import { createInterface } from "node:readline";
 import { convertAddress, type ConvertResult } from "./index.js";
 
-const HELP = `vietnam-address-2025 — convert pre-2025 Vietnamese addresses (63 provinces, 3 levels)
+const HELP = `vietnam-address — convert pre-2025 Vietnamese addresses (63 provinces, 3 levels)
 to the current format (34 provinces, 2 levels)
 
 Usage:
-  vietnam-address-2025 "117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội"
-  cat addresses.txt | vietnam-address-2025          # one address per line, TSV output
-  vietnam-address-2025 --json "..."                 # full result as JSON (one object per line)
+  vietnam-address "117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội"
+  cat addresses.txt | vietnam-address     # one address per line, TSV output
+  vietnam-address --json "..."            # full result as JSON (one object per line)
 
 Options:
   --json      print the full result as JSON

@@ -1,5 +1,5 @@
 {
-  "name": "vietnam-address-2025",
+  "name": "vietnam-address",
   "version": "0.2.0",
   "description": "Convert pre-2025 Vietnamese addresses to the 2025 two-level format, using street names to resolve wards that were split.",
   "type": "module",
@@ -17,7 +17,8 @@
     "LICENSE",
     "LICENSE-DATA.md",
     "CONTRIBUTING.md",
-    "data-src/LICENSE-vietnam-address-kit"
+    "data-src/LICENSE-vietnam-address-kit",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/src/cli.js",
@@ -45,10 +46,10 @@
   "author": "Phuong Trinh Dinh (https://github.com/paultrinhdp)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/paultrinhdp/vietnam-address-2025.git"
+    "url": "git+https://github.com/paultrinhdp/vietnam-address.git"
   },
-  "bugs": "https://github.com/paultrinhdp/vietnam-address-2025/issues",
-  "homepage": "https://github.com/paultrinhdp/vietnam-address-2025#readme",
+  "bugs": "https://github.com/paultrinhdp/vietnam-address/issues",
+  "homepage": "https://github.com/paultrinhdp/vietnam-address#readme",
   "engines": {
     "node": ">=20.10"
   },
@@ -60,6 +61,6 @@
     "vitest": "^5.1.2"
   },
   "bin": {
-    "vietnam-address-2025": "dist/src/cli.js"
+    "vietnam-address": "dist/src/cli.js"
   }
 }

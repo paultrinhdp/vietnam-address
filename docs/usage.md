@@ -15,16 +15,16 @@
 ## Install
 
 ```bash
-npm install vietnam-address-2025
+npm install vietnam-address
 ```
 
 Requires Node.js 20.10 or newer. The package is ESM-only and ships its own TypeScript types.
-From CommonJS, load it with `const { convertAddress } = await import("vietnam-address-2025")`.
+From CommonJS, load it with `const { convertAddress } = await import("vietnam-address")`.
 
 ## Quick start
 
 ```ts
-import { convertAddress } from "vietnam-address-2025";
+import { convertAddress } from "vietnam-address";
 
 const r = convertAddress("Số 117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội");
 
@@ -147,7 +147,7 @@ Options, from best to worst:
 
 ```ts
 import { readFileSync, writeFileSync } from "node:fs";
-import { convertAddress } from "vietnam-address-2025";
+import { convertAddress } from "vietnam-address";
 
 const lines = readFileSync("addresses.txt", "utf8").split("\n").filter(Boolean);
 const rows = lines.map((line) => {
@@ -163,7 +163,7 @@ in about a minute on a laptop.
 ## Command line
 
 ```bash
-npx vietnam-address-2025 "117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội"
+npx vietnam-address "117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội"
 # resolved_by_street: 117 Trần Duy Hưng, Phường Yên Hòa, Thành phố Hà Nội
 #   candidates: Yên Hòa (100%); Thanh Xuân (0%); Đại Mỗ (0%)
 ```
@@ -171,7 +171,7 @@ npx vietnam-address-2025 "117 Trần Duy Hưng, Phường Trung Hòa, Quận C�
 One address per line on standard input gives tab-separated output with a header:
 
 ```bash
-cat addresses.txt | npx vietnam-address-2025 > result.tsv
+cat addresses.txt | npx vietnam-address > result.tsv
 ```
 
 ```
@@ -185,7 +185,7 @@ Phường Láng Hạ, Đống Đa, Hà Nội	ambiguous		Giảng Võ (33%); Láng
 ## Parsing without converting
 
 ```ts
-import { parseAddress } from "vietnam-address-2025";
+import { parseAddress } from "vietnam-address";
 
 parseAddress("P.Dich Vong Hau, Q.Cau Giay, HN");
 // {
@@ -225,7 +225,7 @@ For a page that only converts occasionally, consider calling it from a server en
 lazily:
 
 ```ts
-const { convertAddress } = await import("vietnam-address-2025");
+const { convertAddress } = await import("vietnam-address");
 ```
 
 ## Performance
@@ -243,12 +243,12 @@ Measured on a laptop with Node.js 22:
 `diachi-moi` 0.1.x is the same library under its previous name. Replace the dependency and the import:
 
 ```bash
-npm uninstall diachi-moi && npm install vietnam-address-2025
+npm uninstall diachi-moi && npm install vietnam-address
 ```
 
 ```diff
 - import { convertAddress } from "diachi-moi";
-+ import { convertAddress } from "vietnam-address-2025";
++ import { convertAddress } from "vietnam-address";
 ```
 
-The CLI command is now `vietnam-address-2025`. The API, statuses and result fields are unchanged.
+The CLI command is now `vietnam-address`. The API, statuses and result fields are unchanged.

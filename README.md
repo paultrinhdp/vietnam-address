@@ -1,13 +1,13 @@
-# vietnam-address-2025
+# vietnam-address
 
 **Convert pre-2025 Vietnamese addresses (63 provinces, three levels) to the current format (34 provinces, two levels) — including wards that were split between several new wards.**
 
-[![npm](https://img.shields.io/npm/v/vietnam-address-2025)](https://www.npmjs.com/package/vietnam-address-2025)
-[![CI](https://github.com/paultrinhdp/vietnam-address-2025/actions/workflows/ci.yml/badge.svg)](https://github.com/paultrinhdp/vietnam-address-2025/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/vietnam-address-2025)](LICENSE)
+[![npm](https://img.shields.io/npm/v/vietnam-address)](https://www.npmjs.com/package/vietnam-address)
+[![CI](https://github.com/paultrinhdp/vietnam-address/actions/workflows/ci.yml/badge.svg)](https://github.com/paultrinhdp/vietnam-address/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/vietnam-address)](LICENSE)
 
 ```ts
-import { convertAddress } from "vietnam-address-2025";
+import { convertAddress } from "vietnam-address";
 
 convertAddress("Số 117 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội");
 // status:  "resolved_by_street"
@@ -30,7 +30,7 @@ Measured on **6,000 held-out OpenStreetMap address points** (house number + stre
 
 | | Correct | Wrong | No answer |
 |---|---:|---:|---:|
-| **vietnam-address-2025** | **82.3%** | **1.8%** | 15.9% |
+| **vietnam-address** | **82.3%** | **1.8%** | 15.9% |
 | vietnam-address-kit 1.2.2 | 3.8% | 0.2% | 96.0% |
 | vietnam-address-kit, first candidate | 44.8% | 55.2% | 0% |
 
@@ -41,14 +41,14 @@ How it was measured, so you can judge it: the index is built from **street geome
 ## Install
 
 ```bash
-npm install vietnam-address-2025
+npm install vietnam-address
 ```
 
 Or run it directly:
 
 ```bash
-npx vietnam-address-2025 "Phường Láng Hạ, Quận Đống Đa, Hà Nội"
-cat addresses.txt | npx vietnam-address-2025 > result.tsv
+npx vietnam-address "Phường Láng Hạ, Quận Đống Đa, Hà Nội"
+cat addresses.txt | npx vietnam-address > result.tsv
 ```
 
 **[Usage guide →](docs/usage.md)** — API, statuses, handling ambiguous results, batch conversion, CLI, bundling.
@@ -101,7 +101,7 @@ See [LICENSE-DATA.md](LICENSE-DATA.md).
 
 ## Contributing
 
-Report a wrong conversion in an [issue](https://github.com/paultrinhdp/vietnam-address-2025/issues) with the old address, the result, and the correct new ward. The best root-cause fix is often adding a missing street name or boundary on [OpenStreetMap](https://www.openstreetmap.org); the next data build picks it up. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Report a wrong conversion in an [issue](https://github.com/paultrinhdp/vietnam-address/issues) with the old address, the result, and the correct new ward. The best root-cause fix is often adding a missing street name or boundary on [OpenStreetMap](https://www.openstreetmap.org); the next data build picks it up. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

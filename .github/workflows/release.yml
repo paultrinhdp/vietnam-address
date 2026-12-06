@@ -1,6 +1,6 @@
 # Publishes to npm when a version tag (v1.2.3) is pushed.
 # Uses npm Trusted Publishing (OIDC): no npm token is stored in this repository.
-# The trusted publisher on npmjs.com must name: owner paultrinhdp, repo vietnam-address-2025, workflow release.yml.
+# The trusted publisher on npmjs.com must name: owner paultrinhdp, repo vietnam-address, workflow release.yml.
 name: Release
 on:
   push:

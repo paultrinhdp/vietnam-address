@@ -2,10 +2,10 @@
 
 ## Reporting a wrong conversion
 
-Open an [issue](https://github.com/paultrinhdp/vietnam-address-2025/issues) with:
+Open an [issue](https://github.com/paultrinhdp/vietnam-address/issues) with:
 
 - the old address you entered,
-- what the library returned (`npx vietnam-address-2025 --json "..."`),
+- what the library returned (`npx vietnam-address --json "..."`),
 - the correct new ward and how you know it (updated documents, a ward office notice, ...).
 
 If the cause is a street name or boundary missing from OpenStreetMap, fixing it on
