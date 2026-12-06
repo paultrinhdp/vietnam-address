@@ -1,0 +1,60 @@
+{
+  "name": "diachi-moi",
+  "version": "0.1.0",
+  "description": "Convert Vietnamese addresses to the 2025 two-level format, using street names to resolve wards that were split.",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-DATA.md",
+    "data-src/LICENSE-vietnam-address-kit"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && cp -r data dist/data",
+    "build:admin": "node scripts/build-admin.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "npm run build && node scripts/bench.mjs"
+  },
+  "keywords": [
+    "vietnam",
+    "address",
+    "dia chi",
+    "sap nhap",
+    "2025",
+    "administrative-units",
+    "ward",
+    "phuong",
+    "xa",
+    "converter"
+  ],
+  "license": "MIT",
+  "author": "Phuong Trinh Dinh (https://github.com/paultrinhdp)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paultrinhdp/diachi-moi.git"
+  },
+  "bugs": "https://github.com/paultrinhdp/diachi-moi/issues",
+  "homepage": "https://github.com/paultrinhdp/diachi-moi#readme",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vietnam-address-kit": "^1.2.2",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "diachi-moi": "./dist/src/cli.js"
+  }
+}
