@@ -56,6 +56,6 @@
     "vitest": "^5.1.2"
   },
   "bin": {
-    "diachi-moi": "./dist/src/cli.js"
+    "diachi-moi": "dist/src/cli.js"
   }
 }
