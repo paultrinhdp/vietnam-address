@@ -34,4 +34,6 @@ Hai file `.osm.pbf` tải từ <https://download.geofabrik.de/asia/>.
 npm version patch && git push --follow-tags
 ```
 
-GitHub Actions tự đăng lên npm. Chi tiết, thiết lập 2FA / Trusted Publishing và lỗi thường gặp: [docs/release.md](docs/release.md).
+`npm version` tạo commit và tag `vX.Y.Z`; đẩy tag lên sẽ chạy `.github/workflows/release.yml`: kiểm tra tag khớp `package.json`,
+bỏ qua nếu phiên bản đã có trên npm, chạy typecheck + test + build rồi `npm publish` qua
+[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (không lưu token, có provenance).
