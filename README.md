@@ -4,7 +4,9 @@
 
 Convert pre-2025 Vietnamese addresses to the new two-level format, including the hard case: a legacy ward that was split between several new wards. `diachi-moi` reads the street name (and, if needed, the house number) to decide which new ward the address now belongs to.
 
+[![npm](https://img.shields.io/npm/v/diachi-moi)](https://www.npmjs.com/package/diachi-moi)
 [![CI](https://github.com/paultrinhdp/diachi-moi/actions/workflows/ci.yml/badge.svg)](https://github.com/paultrinhdp/diachi-moi/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/diachi-moi)](LICENSE)
 
 ```ts
 import { convertAddress } from "diachi-moi";
