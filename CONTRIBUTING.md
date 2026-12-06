@@ -30,12 +30,8 @@ Hai file `.osm.pbf` tải từ <https://download.geofabrik.de/asia/>.
 
 ## Phát hành (maintainer)
 
-Gói được đăng lên npm tự động bằng GitHub Actions (`.github/workflows/release.yml`) qua
-[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) — repo không lưu npm token nào.
-
 ```bash
-npm version patch          # hoặc minor / major: sửa package.json, commit, tạo tag vX.Y.Z
-git push --follow-tags
+npm version patch && git push --follow-tags
 ```
 
-Workflow kiểm tra tag khớp `package.json`, chạy typecheck + test + build rồi `npm publish` (kèm provenance).
+GitHub Actions tự đăng lên npm. Chi tiết, thiết lập 2FA / Trusted Publishing và lỗi thường gặp: [docs/release.md](docs/release.md).

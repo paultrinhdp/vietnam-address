@@ -40,6 +40,8 @@ Khi không chắc (phố chạy dọc ranh giới, phố chưa có trên OSM), `
 
 Cách đo, nói rõ để bạn tự đánh giá: chỉ mục được dựng từ **hình học tuyến phố**, còn bộ kiểm tra là **các điểm địa chỉ** (khác đối tượng OSM, và chỉ lấy điểm có id lẻ — điểm id chẵn dùng để học khoảng số nhà). Chỉ tính các phường cũ có ranh giới trên bản đồ OSM 1/1/2025 (315/441). Cả hai đều từ OSM nên đây chưa phải phép đo hoàn toàn độc lập — nếu bạn có bộ địa chỉ cũ/mới đã đối chiếu thật, rất mong được đóng góp vào `test/fixtures`.
 
+Chi tiết cách đo và giới hạn: [docs/accuracy.md](docs/accuracy.md). Cách hoạt động: [docs/how-it-works.md](docs/how-it-works.md).
+
 ## Cài đặt / Install
 
 ```bash
@@ -121,6 +123,10 @@ Báo địa chỉ bị đổi sai qua [issue](https://github.com/paultrinhdp/dia
 npm install
 npm test
 ```
+
+## Tài liệu / Docs
+
+[docs/](docs/README.md): cách hoạt động, độ chính xác, phát hành.
 
 ## License
 
